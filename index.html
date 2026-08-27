@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wepoded.com</title>
+  <meta name="description" content="Welcome to Website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="loader" id="loader"><div class="loader-inner"><div class="loader-logo">w</div><p>wepoded.com</p></div></div>
+  <main class="site">
+    <header><div class="logo"><span class="logo-mark"><i data-lucide="sparkles" size="16"></i></span>wepoded.com</div><div class="top-actions"><button class="button" data-about><i data-lucide="user-round" size="16"></i>Who am I</button><button class="button primary" data-join>Join Our Server <i data-lucide="arrow-up-right" size="16"></i></button></div></header>
+    <section class="hero"><div class="eyebrow"><i></i> Personal space on the web</div><h1>Welcome <span id="welcome-name">there.</span></h1><p class="hero-copy">A small corner of the internet for ideas, projects and good conversations. Come in, have a look around, and stay a while.</p><div class="hero-actions"><button class="button primary" data-join>Join Our Server <i data-lucide="message-circle" size="16"></i></button><button class="button" data-about>Get to know me <i data-lucide="arrow-down" size="16"></i></button></div><div class="note"><i data-lucide="sparkle" size="15"></i> Made with curiosity and a little bit of caffeine.</div></section>
+    <section class="about-section"><div><div class="eyebrow"><i></i> A little context</div><h2>Built to feel like home.</h2></div><div class="about-card"><p>Hey, I am the person behind this space. I like making things, learning in public, and meeting people who are curious about the world.</p><div class="facts"><div class="fact"><small>Based in</small><strong>Earth, mostly</strong></div><div class="fact"><small>Currently</small><strong>Building ideas</strong></div><div class="fact"><small>Community</small><strong>Discord</strong></div><div class="fact"><small>Vibe</small><strong>Keep it kind</strong></div></div></div></section>
+    <footer><span>wepoded.com</span><span>Thanks for stopping by.</span><span>Â© 2026</span></footer>
+  </main>
+  <div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><div><h2>Who am I?</h2><p>A few details about me.</p></div><button class="close" data-close><i data-lucide="x" size="17"></i></button></div><div class="profile-hero"><div class="profile-avatar">W</div><div><strong id="profile-name">Your Name</strong><span>Owner of wepoded.com</span></div></div><div class="profile-list"><div class="profile-row"><i data-lucide="calendar" size="17"></i><span>Age</span><strong>16 years</strong></div><div class="profile-row"><i data-lucide="briefcase-business" size="17"></i><span>Profession / Experience</span><strong>Developer</strong></div><div class="profile-row"><i data-lucide="gamepad-2" size="17"></i><span>Discord</span><strong>wepoded</strong></div></div><form class="name-form" id="name-form"><label for="name">Change your welcome name</label><input id="name" placeholder="Write your name"><button class="button primary" type="submit">Save name</button></form></div></div>
+  <script>
+    const JOIN_URL = 'https://discord.gg/W8vcNck4q';
+    const OWNER_NAME = 'Wepoded';
+    const loader = document.querySelector('#loader');
+    const modal = document.querySelector('#modal');
+    const storedName = localStorage.getItem('wepoded-name') || new URLSearchParams(location.search).get('name') || 'there.';
+    document.querySelector('#welcome-name').textContent = storedName === 'there.' ? storedName : `${storedName}.`;
+    document.querySelector('#profile-name').textContent = OWNER_NAME;
+    setTimeout(() => loader.classList.add('hide'), 2000);
+    document.querySelectorAll('[data-join]').forEach(button => button.addEventListener('click', () => window.open(JOIN_URL, '_blank')));
+    document.querySelectorAll('[data-about]').forEach(button => button.addEventListener('click', () => modal.classList.add('open')));
+    document.querySelector('[data-close]').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', event => { if (event.target === modal) modal.classList.remove('open'); });
+    document.querySelector('#name-form').addEventListener('submit', event => { event.preventDefault(); const input = document.querySelector('#name'); if (!input.value.trim()) return; localStorage.setItem('wepoded-name', input.value.trim()); document.querySelector('#welcome-name').textContent = `${input.value.trim()}.`; input.value = ''; });
+    lucide.createIcons();
+  </script>
+</body>
+</html>
+
